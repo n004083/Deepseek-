@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新闻资讯 - 智能惠农信贷系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold gradient-text">惠农信贷</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link hover:text-green-600 transition-colors">首页</a>
+          <a href="loans.html" class="nav-link hover:text-green-600 transition-colors">贷款产品</a>
+          <a href="news.html" class="nav-link hover:text-green-600 transition-colors">新闻资讯</a>
+          <a href="profile.html" class="nav-link hover:text-green-600 transition-colors">个人中心</a>
+          <a href="bank.html" class="nav-link hover:text-green-600 transition-colors">银行中心</a>
+          <a href="admin.html" class="nav-link hover:text-green-600 transition-colors">管理后台</a>
+        </div>
+        <div id="auth-container">
+          <div class="hidden md:flex items-center gap-4">
+            <button class="text-gray-600 hover:text-green-600 transition-colors">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </button>
+            <button class="btn-primary text-sm py-2 px-4">立即申请</button>
+          </div>
+        </div>
+        <button class="md:hidden" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-600"></i>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-2">
+          <a href="index.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">首页</a>
+          <a href="loans.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">贷款产品</a>
+          <a href="news.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">新闻资讯</a>
+          <a href="profile.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">个人中心</a>
+          <a href="bank.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">银行中心</a>
+          <a href="admin.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">管理后台</a>
+        </div>
+        <div id="mobile-auth-links" class="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="bg-gradient-to-r from-green-600 to-emerald-600 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-bold text-white mb-2">新闻资讯</h1>
+      <p class="text-green-100">了解最新农业政策、行业动态和助农贷款资讯</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <div class="flex-1">
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="filterNews('all')" class="news-cat-btn px-5 py-2 rounded-full text-sm bg-green-500 text-white font-medium">全部资讯</button>
+          <button onclick="filterNews('农业资讯')" class="news-cat-btn px-5 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">农业资讯</button>
+          <button onclick="filterNews('助农贷款')" class="news-cat-btn px-5 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">助农贷款</button>
+          <button onclick="filterNews('政策法规')" class="news-cat-btn px-5 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">政策法规</button>
+        </div>
+
+        <div class="relative mb-6">
+          <input type="text" id="news-search" placeholder="搜索新闻资讯..." class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+          <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+        </div>
+
+        <div id="news-list" class="space-y-6">
+        </div>
+
+        <div class="flex justify-center mt-10">
+          <div class="flex items-center gap-2">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-green-500 text-white font-medium">1</button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">2</button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">3</button>
+            <span class="text-gray-400">...</span>
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">10</button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full lg:w-80 space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-5 h-5 text-green-600"></i>
+            热门排行
+          </h3>
+          <div class="space-y-4">
+            <div class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-red-500 text-white text-xs font-bold rounded flex items-center justify-center">1</span>
+              <p class="text-sm text-gray-700 line-clamp-2 hover:text-green-600 cursor-pointer">中央一号文件：全面推进乡村振兴 加快农业农村现代化</p>
+            </div>
+            <div class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-orange-500 text-white text-xs font-bold rounded flex items-center justify-center">2</span>
+              <p class="text-sm text-gray-700 line-clamp-2 hover:text-green-600 cursor-pointer">央行出台新规：加大对乡村振兴的金融支持力度</p>
+            </div>
+            <div class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-yellow-500 text-white text-xs font-bold rounded flex items-center justify-center">3</span>
+              <p class="text-sm text-gray-700 line-clamp-2 hover:text-green-600 cursor-pointer">智慧农业发展报告：数字化转型加速推进</p>
+            </div>
+            <div class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-gray-200 text-gray-600 text-xs font-bold rounded flex items-center justify-center">4</span>
+              <p class="text-sm text-gray-700 line-clamp-2 hover:text-green-600 cursor-pointer">国家发改委：安排100亿元支持农业基础设施建设</p>
+            </div>
+            <div class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-gray-200 text-gray-600 text-xs font-bold rounded flex items-center justify-center">5</span>
+              <p class="text-sm text-gray-700 line-clamp-2 hover:text-green-600 cursor-pointer">全国粮食产量再创新高 连续8年稳定在1.3万亿斤以上</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-6 text-white">
+          <h3 class="font-semibold mb-2">订阅农业资讯</h3>
+          <p class="text-sm text-green-100 mb-4">第一时间获取最新农业政策和贷款资讯</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="输入邮箱" class="flex-1 px-3 py-2 rounded-lg text-gray-900 text-sm outline-none">
+            <button class="px-4 py-2 bg-white text-green-600 rounded-lg text-sm font-medium hover:bg-green-50 transition-colors">
+              订阅
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+            <i data-lucide="tags" class="w-5 h-5 text-green-600"></i>
+            热门标签
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">乡村振兴</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">惠农贷款</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">智慧农业</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">农业补贴</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">粮食安全</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">农机购置</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">土地流转</span>
+            <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full cursor-pointer hover:bg-green-100">农业保险</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-gray-300 py-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>© 2024 智能惠农信贷系统 版权所有 | 京ICP备XXXXXXXX号</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let currentNewsCategory = 'all';
+
+    function renderNewsList(news) {
+      const container = document.getElementById('news-list');
+      
+      if (news.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <i data-lucide="newspaper" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+            <p class="text-gray-500">暂无相关资讯</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+      
+      container.innerHTML = news.map(item => `
+        <article class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+          <div class="flex flex-col md:flex-row">
+            <div class="md:w-72 flex-shrink-0">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-48 md:h-full object-cover">
+            </div>
+            <div class="p-6 flex-1">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-3 py-1 ${getCategoryColor(item.category)} text-xs rounded-full">${item.category}</span>
+                <span class="text-gray-400 text-sm">${item.date}</span>
+                <span class="text-gray-400 text-sm">·</span>
+                <span class="text-gray-400 text-sm">${item.source}</span>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3 hover:text-green-600 cursor-pointer transition-colors">${item.title}</h3>
+              <p class="text-gray-600 mb-4 line-clamp-2">${item.summary}</p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4 text-sm text-gray-400">
+                  <span class="flex items-center gap-1">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    2,580 阅读
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    126 评论
+                  </span>
+                </div>
+                <button class="text-green-600 hover:text-green-700 font-medium text-sm flex items-center gap-1">
+                  阅读全文
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    function getCategoryColor(category) {
+      const colors = {
+        '农业资讯': 'bg-blue-50 text-blue-600',
+        '助农贷款': 'bg-green-50 text-green-600',
+        '政策法规': 'bg-orange-50 text-orange-600'
+      };
+      return colors[category] || 'bg-gray-50 text-gray-600';
+    }
+
+    function filterNews(category) {
+      currentNewsCategory = category;
+      
+      document.querySelectorAll('.news-cat-btn').forEach(btn => {
+        btn.classList.remove('bg-green-500', 'text-white', 'font-medium');
+        btn.classList.add('bg-gray-100', 'text-gray-600');
+      });
+      event.target.classList.remove('bg-gray-100', 'text-gray-600');
+      event.target.classList.add('bg-green-500', 'text-white', 'font-medium');
+      
+      applyNewsFilters();
+    }
+
+    function applyNewsFilters() {
+      let news = getData('news', []);
+      const searchTerm = document.getElementById('news-search').value.toLowerCase();
+      
+      if (currentNewsCategory !== 'all') {
+        news = news.filter(n => n.category === currentNewsCategory);
+      }
+      
+      if (searchTerm) {
+        news = news.filter(n => 
+          n.title.toLowerCase().includes(searchTerm) || 
+          n.summary.toLowerCase().includes(searchTerm)
+        );
+      }
+      
+      renderNewsList(news);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNewsList(getData('news', []));
+      
+      document.getElementById('news-search').addEventListener('input', applyNewsFilters);
+      
+      lucide.createIcons();
+      renderAuthStatus();
+    });
+  </script>
+</body>
+</html>

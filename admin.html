@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 智能惠农信贷系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50">
+  <div class="flex min-h-screen">
+    <aside class="w-64 bg-white shadow-sm flex-shrink-0 hidden lg:block">
+      <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold gradient-text">惠农信贷</span>
+        </div>
+      </div>
+      <nav class="p-4 space-y-1">
+        <button onclick="switchAdminTab('dashboard')" id="admintab-dashboard" class="sidebar-link w-full text-left active">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          数据监测
+        </button>
+        <button onclick="switchAdminTab('users')" id="admintab-users" class="sidebar-link w-full text-left">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          用户管理
+        </button>
+        <button onclick="switchAdminTab('credit')" id="admintab-credit" class="sidebar-link w-full text-left">
+          <i data-lucide="award" class="w-5 h-5"></i>
+          信用积分管理
+        </button>
+        <button onclick="switchAdminTab('loans')" id="admintab-loans" class="sidebar-link w-full text-left">
+          <i data-lucide="file-text" class="w-5 h-5"></i>
+          贷款产品管理
+        </button>
+        <button onclick="switchAdminTab('banks')" id="admintab-banks" class="sidebar-link w-full text-left">
+          <i data-lucide="building-2" class="w-5 h-5"></i>
+          银行机构管理
+        </button>
+        <button onclick="switchAdminTab('news')" id="admintab-news" class="sidebar-link w-full text-left">
+          <i data-lucide="newspaper" class="w-5 h-5"></i>
+          资讯管理
+        </button>
+      </nav>
+      <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white text-sm font-bold" id="admin-avatar">
+            管
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900" id="admin-name">管理员</p>
+            <p class="text-xs text-gray-500" id="admin-role">系统管理员</p>
+          </div>
+          <button onclick="logout()" class="text-gray-400 hover:text-red-600 transition-colors">
+            <i data-lucide="log-out" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white shadow-sm sticky top-0 z-40 lg:hidden">
+        <div class="flex items-center justify-between h-16 px-4">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+              <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-xl font-bold gradient-text">惠农信贷</span>
+          </div>
+          <button class="text-gray-600">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8">
+        <div id="admin-dashboard" class="admin-panel">
+          <div class="mb-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">数据监测</h1>
+            <p class="text-gray-500">平台运营数据总览</p>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div class="stat-card">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="users" class="w-6 h-6 text-green-600"></i>
+                </div>
+                <span class="text-green-600 text-sm font-medium">+12.5%</span>
+              </div>
+              <p class="text-3xl font-bold text-gray-900">12,580</p>
+              <p class="text-gray-500 text-sm">注册用户总数</p>
+            </div>
+            <div class="stat-card">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                </div>
+                <span class="text-green-600 text-sm font-medium">+8.3%</span>
+              </div>
+              <p class="text-3xl font-bold text-gray-900">3,256</p>
+              <p class="text-gray-500 text-sm">贷款申请总数</p>
+            </div>
+            <div class="stat-card">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="banknote" class="w-6 h-6 text-orange-600"></i>
+                </div>
+                <span class="text-green-600 text-sm font-medium">+15.2%</span>
+              </div>
+              <p class="text-3xl font-bold text-gray-900">¥86.5亿</p>
+              <p class="text-gray-500 text-sm">累计放款金额</p>
+            </div>
+            <div class="stat-card">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="building-2" class="w-6 h-6 text-purple-600"></i>
+                </div>
+                <span class="text-green-600 text-sm font-medium">+3</span>
+              </div>
+              <p class="text-3xl font-bold text-gray-900">28</p>
+              <p class="text-gray-500 text-sm">合作金融机构</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">贷款申请趋势</h3>
+              <div class="h-72">
+                <canvas id="admin-trend-chart"></canvas>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm p-6">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">贷款类型分布</h3>
+              <div class="h-72">
+                <canvas id="admin-category-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">用户角色分布</h3>
+              <div class="h-64">
+                <canvas id="admin-role-chart"></canvas>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm p-6 lg:col-span-2">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">各银行贷款情况</h3>
+              <div class="h-64">
+                <canvas id="admin-bank-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-users" class="admin-panel hidden">
+          <div class="flex justify-between items-center mb-8">
+            <div>
+              <h1 class="text-2xl font-bold text-gray-900 mb-2">用户管理</h1>
+              <p class="text-gray-500">管理平台所有用户账号</p>
+            </div>
+            <div class="flex gap-2">
+              <div class="relative">
+                <input type="text" id="user-search" placeholder="搜索用户..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none w-64">
+                <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              </div>
+              <select id="user-role-filter" class="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+                <option value="all">全部角色</option>
+                <option value="farmer">农户</option>
+                <option value="bank">银行</option>
+                <option value="admin">管理员</option>
+              </select>
+              <button class="btn-primary">
+                <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i>新增用户
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <table class="w-full table-row-hover">
+              <thead>
+                <tr class="border-b border-gray-200 bg-gray-50">
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">用户ID</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">用户名</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">姓名</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">手机号</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">角色</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">信用积分</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">操作</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-credit" class="admin-panel hidden">
+          <div class="mb-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">信用积分管理</h1>
+            <p class="text-gray-500">评估和管理农户信用积分</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="stat-card">
+              <p class="text-gray-500 text-sm mb-2">信用优秀 (90+)</p>
+              <p class="text-3xl font-bold text-green-600">3,256</p>
+              <p class="text-sm text-gray-400 mt-1">占比 25.8%</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-gray-500 text-sm mb-2">信用良好 (75-89)</p>
+              <p class="text-3xl font-bold text-blue-600">5,680</p>
+              <p class="text-sm text-gray-400 mt-1">占比 45.2%</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-gray-500 text-sm mb-2">信用一般 (60-74)</p>
+              <p class="text-3xl font-bold text-yellow-600">2,890</p>
+              <p class="text-sm text-gray-400 mt-1">占比 23.0%</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-gray-500 text-sm mb-2">信用较差 (60以下)</p>
+              <p class="text-3xl font-bold text-red-600">754</p>
+              <p class="text-sm text-gray-400 mt-1">占比 6.0%</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-lg font-semibold text-gray-900">信用积分调整</h3>
+              <div class="relative">
+                <input type="text" id="credit-search" placeholder="搜索用户..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none w-64">
+                <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full table-row-hover">
+                <thead>
+                  <tr class="border-b border-gray-200 bg-gray-50">
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">用户ID</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">姓名</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">手机号</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">当前积分</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">信用等级</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">调整积分</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="credit-tbody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-loans" class="admin-panel hidden">
+          <div class="flex justify-between items-center mb-8">
+            <div>
+              <h1 class="text-2xl font-bold text-gray-900 mb-2">贷款产品管理</h1>
+              <p class="text-gray-500">管理平台所有贷款产品</p>
+            </div>
+            <button class="btn-primary">
+              <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i>新增产品
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <table class="w-full table-row-hover">
+              <thead>
+                <tr class="border-b border-gray-200 bg-gray-50">
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">产品名称</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">所属银行</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">分类</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">年利率</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">最高额度</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">状态</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">操作</th>
+                </tr>
+              </thead>
+              <tbody id="admin-loans-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-banks" class="admin-panel hidden">
+          <div class="flex justify-between items-center mb-8">
+            <div>
+              <h1 class="text-2xl font-bold text-gray-900 mb-2">银行机构管理</h1>
+              <p class="text-gray-500">管理合作金融机构</p>
+            </div>
+            <button class="btn-primary">
+              <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i>新增银行
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="building-2" class="w-7 h-7 text-green-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">中国农业银行</h4>
+                  <p class="text-sm text-gray-500">12个贷款产品</p>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm mb-4">
+                <div class="flex justify-between">
+                  <span class="text-gray-500">累计放款</span>
+                  <span class="font-medium text-gray-900">¥580亿</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-500">服务用户</span>
+                  <span class="font-medium text-gray-900">3,256人</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="flex-1 btn-secondary text-sm py-2">编辑</button>
+                <button class="flex-1 btn-primary text-sm py-2">查看详情</button>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="building-2" class="w-7 h-7 text-blue-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">中国建设银行</h4>
+                  <p class="text-sm text-gray-500">8个贷款产品</p>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm mb-4">
+                <div class="flex justify-between">
+                  <span class="text-gray-500">累计放款</span>
+                  <span class="font-medium text-gray-900">¥420亿</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-500">服务用户</span>
+                  <span class="font-medium text-gray-900">2,180人</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="flex-1 btn-secondary text-sm py-2">编辑</button>
+                <button class="flex-1 btn-primary text-sm py-2">查看详情</button>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center">
+                  <i data-lucide="building-2" class="w-7 h-7 text-red-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">中国工商银行</h4>
+                  <p class="text-sm text-gray-500">10个贷款产品</p>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm mb-4">
+                <div class="flex justify-between">
+                  <span class="text-gray-500">累计放款</span>
+                  <span class="font-medium text-gray-900">¥510亿</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-500">服务用户</span>
+                  <span class="font-medium text-gray-900">2,890人</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="flex-1 btn-secondary text-sm py-2">编辑</button>
+                <button class="flex-1 btn-primary text-sm py-2">查看详情</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-news" class="admin-panel hidden">
+          <div class="flex justify-between items-center mb-8">
+            <div>
+              <h1 class="text-2xl font-bold text-gray-900 mb-2">资讯管理</h1>
+              <p class="text-gray-500">管理平台新闻资讯</p>
+            </div>
+            <button class="btn-primary">
+              <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i>发布资讯
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <table class="w-full table-row-hover">
+              <thead>
+                <tr class="border-b border-gray-200 bg-gray-50">
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">标题</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">分类</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">来源</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">发布日期</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">阅读量</th>
+                  <th class="text-left py-4 px-6 text-sm font-medium text-gray-500">操作</th>
+                </tr>
+              </thead>
+              <tbody id="admin-news-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('[id^="admintab-"]').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.admin-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      
+      document.getElementById('admintab-' + tabName).classList.add('active');
+      document.getElementById('admin-' + tabName).classList.remove('hidden');
+      
+      if (tabName === 'dashboard') {
+        setTimeout(() => {
+          initAdminCharts();
+        }, 100);
+      }
+    }
+
+    function getCreditLevel(score) {
+      if (score >= 90) return { text: '优秀', class: 'bg-green-100 text-green-700' };
+      if (score >= 75) return { text: '良好', class: 'bg-blue-100 text-blue-700' };
+      if (score >= 60) return { text: '一般', class: 'bg-yellow-100 text-yellow-700' };
+      return { text: '较差', class: 'bg-red-100 text-red-700' };
+    }
+
+    function getRoleText(role) {
+      const roleMap = {
+        'farmer': '农户',
+        'bank': '银行',
+        'admin': '管理员'
+      };
+      return roleMap[role] || role;
+    }
+
+    function getRoleClass(role) {
+      const classMap = {
+        'farmer': 'bg-green-100 text-green-700',
+        'bank': 'bg-blue-100 text-blue-700',
+        'admin': 'bg-purple-100 text-purple-700'
+      };
+      return classMap[role] || 'bg-gray-100 text-gray-700';
+    }
+
+    function renderUsers(roleFilter = 'all', searchTerm = '') {
+      let users = getData('users', []);
+      
+      if (roleFilter !== 'all') {
+        users = users.filter(u => u.role === roleFilter);
+      }
+      
+      if (searchTerm) {
+        users = users.filter(u => 
+          u.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          u.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          u.phone.includes(searchTerm)
+        );
+      }
+      
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = users.map(user => `
+        <tr class="border-b border-gray-100">
+          <td class="py-4 px-6 text-sm font-mono text-gray-900">${user.id}</td>
+          <td class="py-4 px-6 text-sm text-gray-900">${user.username}</td>
+          <td class="py-4 px-6">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                ${user.name.charAt(0)}
+              </div>
+              <span class="text-sm text-gray-900">${user.name}</span>
+            </div>
+          </td>
+          <td class="py-4 px-6 text-sm text-gray-600">${user.phone}</td>
+          <td class="py-4 px-6">
+            <span class="px-3 py-1 text-xs rounded-full ${getRoleClass(user.role)}">${getRoleText(user.role)}</span>
+          </td>
+          <td class="py-4 px-6">
+            <div class="flex items-center gap-2">
+              <div class="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="h-full bg-green-500 rounded-full" style="width: ${user.creditScore}%"></div>
+              </div>
+              <span class="text-sm font-medium text-gray-900">${user.creditScore}</span>
+            </div>
+          </td>
+          <td class="py-4 px-6">
+            <div class="flex gap-2">
+              <button class="text-blue-600 hover:text-blue-700 text-sm">编辑</button>
+              <button class="text-red-600 hover:text-red-700 text-sm">删除</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCreditUsers() {
+      const users = getData('users', []).filter(u => u.role === 'farmer');
+      const tbody = document.getElementById('credit-tbody');
+      
+      tbody.innerHTML = users.map(user => {
+        const level = getCreditLevel(user.creditScore);
+        return `
+          <tr class="border-b border-gray-100">
+            <td class="py-3 px-4 text-sm font-mono text-gray-900">${user.id}</td>
+            <td class="py-3 px-4 text-sm text-gray-900">${user.name}</td>
+            <td class="py-3 px-4 text-sm text-gray-600">${user.phone}</td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-green-500 rounded-full" style="width: ${user.creditScore}%"></div>
+                </div>
+                <span class="text-sm font-bold text-gray-900">${user.creditScore}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-3 py-1 text-xs rounded-full ${level.class}">${level.text}</span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <button onclick="adjustCredit('${user.id}', -5)" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-100 text-red-600 hover:bg-red-200 transition-colors">
+                  <i data-lucide="minus" class="w-4 h-4"></i>
+                </button>
+                <input type="number" id="credit-adjust-${user.id}" value="0" class="w-16 text-center border border-gray-200 rounded px-2 py-1 text-sm">
+                <button onclick="adjustCredit('${user.id}', 5)" class="w-8 h-8 flex items-center justify-center rounded-full bg-green-100 text-green-600 hover:bg-green-200 transition-colors">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <button onclick="saveCreditAdjust('${user.id}')" class="text-green-600 hover:text-green-700 text-sm font-medium">保存</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      
+      lucide.createIcons();
+    }
+
+    function adjustCredit(userId, delta) {
+      const input = document.getElementById('credit-adjust-' + userId);
+      if (input) {
+        input.value = parseInt(input.value) + delta;
+      }
+    }
+
+    function saveCreditAdjust(userId) {
+      const input = document.getElementById('credit-adjust-' + userId);
+      const delta = parseInt(input.value) || 0;
+      
+      let users = getData('users', []);
+      const index = users.findIndex(u => u.id === userId);
+      if (index !== -1) {
+        users[index].creditScore = Math.max(0, Math.min(100, users[index].creditScore + delta));
+        setData('users', users);
+        renderCreditUsers();
+        showToast('信用积分已更新');
+        input.value = 0;
+      }
+    }
+
+    function renderAdminLoans() {
+      const products = getData('loanProducts', []);
+      const tbody = document.getElementById('admin-loans-tbody');
+      
+      tbody.innerHTML = products.map(product => `
+        <tr class="border-b border-gray-100">
+          <td class="py-4 px-6 text-sm font-medium text-gray-900">${product.name}</td>
+          <td class="py-4 px-6 text-sm text-gray-600">${product.bankName}</td>
+          <td class="py-4 px-6">
+            <span class="px-2 py-1 bg-green-50 text-green-600 text-xs rounded">${product.category}</span>
+          </td>
+          <td class="py-4 px-6 text-sm text-green-600 font-medium">${product.interestRate}%</td>
+          <td class="py-4 px-6 text-sm text-gray-900">${product.maxAmount}万</td>
+          <td class="py-4 px-6">
+            <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-700">上架中</span>
+          </td>
+          <td class="py-4 px-6">
+            <div class="flex gap-2">
+              <button class="text-blue-600 hover:text-blue-700 text-sm">编辑</button>
+              <button class="text-red-600 hover:text-red-700 text-sm">下架</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAdminNews() {
+      const news = getData('news', []);
+      const tbody = document.getElementById('admin-news-tbody');
+      
+      tbody.innerHTML = news.map(item => `
+        <tr class="border-b border-gray-100">
+          <td class="py-4 px-6">
+            <div class="flex items-center gap-3">
+              <img src="${item.image}" alt="" class="w-12 h-12 rounded-lg object-cover">
+              <span class="text-sm font-medium text-gray-900 max-w-xs truncate">${item.title}</span>
+            </div>
+          </td>
+          <td class="py-4 px-6">
+            <span class="px-2 py-1 bg-green-50 text-green-600 text-xs rounded">${item.category}</span>
+          </td>
+          <td class="py-4 px-6 text-sm text-gray-600">${item.source}</td>
+          <td class="py-4 px-6 text-sm text-gray-500">${item.date}</td>
+          <td class="py-4 px-6 text-sm text-gray-600">2,580</td>
+          <td class="py-4 px-6">
+            <div class="flex gap-2">
+              <button class="text-blue-600 hover:text-blue-700 text-sm">编辑</button>
+              <button class="text-red-600 hover:text-red-700 text-sm">删除</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function initAdminCharts() {
+      initLoanTrendChart('admin-trend-chart');
+      initCategoryPieChart('admin-category-chart');
+      initBankBarChart('admin-bank-chart');
+      
+      const roleCtx = document.getElementById('admin-role-chart');
+      if (roleCtx) {
+        new Chart(roleCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['农户', '银行', '管理员'],
+            datasets: [{
+              data: [85, 10, 5],
+              backgroundColor: [
+                'rgb(34, 197, 94)',
+                'rgb(59, 130, 246)',
+                'rgb(168, 85, 247)'
+              ]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      }
+    }
+
+    document.getElementById('user-role-filter')?.addEventListener('change', function(e) {
+      const searchTerm = document.getElementById('user-search').value;
+      renderUsers(e.target.value, searchTerm);
+    });
+
+    document.getElementById('user-search')?.addEventListener('input', function(e) {
+      const roleFilter = document.getElementById('user-role-filter').value;
+      renderUsers(roleFilter, e.target.value);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!requireRole('admin')) return;
+      
+      const user = getData('currentUser', {});
+      if (user.name) {
+        document.getElementById('admin-avatar').textContent = user.name.charAt(0);
+        document.getElementById('admin-name').textContent = user.name;
+        document.getElementById('admin-role').textContent = user.role === 'admin' ? '系统管理员' : user.role === 'bank' ? '银行用户' : '普通农户';
+      }
+      
+      renderUsers();
+      renderCreditUsers();
+      renderAdminLoans();
+      renderAdminNews();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

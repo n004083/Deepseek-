@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能惠农信贷系统 - 助力乡村振兴</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold gradient-text">惠农信贷</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link hover:text-green-600 transition-colors">首页</a>
+          <a href="loans.html" class="nav-link hover:text-green-600 transition-colors">贷款产品</a>
+          <a href="news.html" class="nav-link hover:text-green-600 transition-colors">新闻资讯</a>
+          <a href="profile.html" class="nav-link hover:text-green-600 transition-colors">个人中心</a>
+          <a href="bank.html" class="nav-link hover:text-green-600 transition-colors">银行中心</a>
+          <a href="admin.html" class="nav-link hover:text-green-600 transition-colors">管理后台</a>
+        </div>
+        <div id="auth-container">
+          <div class="hidden md:flex items-center gap-4">
+            <button class="text-gray-600 hover:text-green-600 transition-colors">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </button>
+            <button class="btn-primary text-sm py-2 px-4">立即申请</button>
+          </div>
+        </div>
+        <button class="md:hidden" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-600"></i>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-2">
+          <a href="index.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">首页</a>
+          <a href="loans.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">贷款产品</a>
+          <a href="news.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">新闻资讯</a>
+          <a href="profile.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">个人中心</a>
+          <a href="bank.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">银行中心</a>
+          <a href="admin.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">管理后台</a>
+        </div>
+        <div id="mobile-auth-links" class="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="relative overflow-hidden">
+    <div id="banner-container" class="relative h-[500px]">
+    </div>
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="banner-indicators">
+    </div>
+    <button onclick="prevBanner()" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/50 transition-all z-10">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button onclick="nextBanner()" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/50 transition-all z-10">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">热门贷款产品</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">精选多家银行优质涉农贷款产品，利率低、额度高、审批快，满足您多样化的资金需求</p>
+    </div>
+    <div id="loan-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+    <div class="text-center mt-10">
+      <a href="loans.html" class="btn-secondary inline-flex items-center gap-2">
+        查看全部产品
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-br from-green-50 to-emerald-50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">贷款计算器</h2>
+          <p class="text-gray-600 mb-8">快速计算您的月供和总利息，帮助您合理规划还款计划</p>
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between mb-2">
+                <label class="form-label">贷款金额（万元）</label>
+                <input type="number" id="amount-input" value="50" min="1" max="500" class="w-24 text-right font-semibold text-green-600 bg-transparent border-b border-gray-300 focus:border-green-500 outline-none">
+              </div>
+              <input type="range" id="amount-slider" value="50" min="1" max="500" step="1">
+              <div class="flex justify-between text-xs text-gray-400 mt-1">
+                <span>1万</span>
+                <span>500万</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <label class="form-label">贷款期限（月）</label>
+                <input type="number" id="term-input" value="36" min="3" max="120" class="w-24 text-right font-semibold text-green-600 bg-transparent border-b border-gray-300 focus:border-green-500 outline-none">
+              </div>
+              <input type="range" id="term-slider" value="36" min="3" max="120" step="1">
+              <div class="flex justify-between text-xs text-gray-400 mt-1">
+                <span>3个月</span>
+                <span>10年</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <label class="form-label">年利率（%）</label>
+                <input type="number" id="rate-input" value="4.35" min="3" max="10" step="0.01" class="w-24 text-right font-semibold text-green-600 bg-transparent border-b border-gray-300 focus:border-green-500 outline-none">
+              </div>
+              <input type="range" id="rate-slider" value="4.35" min="3" max="10" step="0.01">
+              <div class="flex justify-between text-xs text-gray-400 mt-1">
+                <span>3%</span>
+                <span>10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+          <h3 class="text-xl font-semibold text-gray-900 mb-6">计算结果</h3>
+          <div class="space-y-6">
+            <div class="text-center p-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl text-white">
+              <p class="text-green-100 mb-2">每月还款</p>
+              <p class="text-4xl font-bold">¥<span id="result-monthly">0</span></p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 bg-gray-50 rounded-xl text-center">
+                <p class="text-gray-500 text-sm mb-1">还款总额</p>
+                <p class="text-xl font-semibold text-gray-900">¥<span id="result-total">0</span></p>
+              </div>
+              <div class="p-4 bg-gray-50 rounded-xl text-center">
+                <p class="text-gray-500 text-sm mb-1">支付利息</p>
+                <p class="text-xl font-semibold text-orange-500">¥<span id="result-interest">0</span></p>
+              </div>
+            </div>
+            <button onclick="navigateTo('loans.html')" class="w-full btn-primary">
+              立即申请贷款
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex justify-between items-end mb-12">
+      <div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">最新政策资讯</h2>
+        <p class="text-gray-600">了解最新农业政策和助农贷款资讯</p>
+      </div>
+      <a href="news.html" class="text-green-600 hover:text-green-700 font-medium flex items-center gap-1">
+        查看更多
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+    <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-r from-green-600 to-emerald-600 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+        <div>
+          <p class="text-4xl font-bold mb-2">2000+</p>
+          <p class="text-green-100">合作金融机构</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold mb-2">50万+</p>
+          <p class="text-green-100">服务农户</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold mb-2">1000亿</p>
+          <p class="text-green-100">累计放款金额</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold mb-2">98%</p>
+          <p class="text-green-100">用户满意度</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+              <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-xl font-bold text-white">惠农信贷</span>
+          </div>
+          <p class="text-sm">智能惠农信贷系统，助力乡村振兴，让农业贷款更简单、更便捷。</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">快速链接</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-green-400 transition-colors">首页</a></li>
+            <li><a href="loans.html" class="hover:text-green-400 transition-colors">贷款产品</a></li>
+            <li><a href="news.html" class="hover:text-green-400 transition-colors">新闻资讯</a></li>
+            <li><a href="profile.html" class="hover:text-green-400 transition-colors">个人中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">帮助中心</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-green-400 transition-colors">常见问题</a></li>
+            <li><a href="#" class="hover:text-green-400 transition-colors">申请指南</a></li>
+            <li><a href="#" class="hover:text-green-400 transition-colors">还款说明</a></li>
+            <li><a href="#" class="hover:text-green-400 transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">联系方式</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              400-888-8888
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              service@huinong.com
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              工作日 9:00-18:00
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>© 2024 智能惠农信贷系统 版权所有 | 京ICP备XXXXXXXX号</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/calculator.js"></script>
+  <script>
+    let currentBannerIndex = 0;
+    let bannerTimer = null;
+    const bannerData = getData('bannerData', []);
+
+    function renderBanner() {
+      const container = document.getElementById('banner-container');
+      const indicators = document.getElementById('banner-indicators');
+      
+      container.innerHTML = bannerData.map((banner, index) => `
+        <div class="banner-slide absolute inset-0 ${index === 0 ? 'opacity-100' : 'opacity-0'}" data-index="${index}">
+          <img src="${banner.image}" alt="${banner.title}" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-green-900/70 to-transparent"></div>
+          <div class="absolute inset-0 flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div class="max-w-xl text-white">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">${banner.title}</h1>
+                <p class="text-xl text-green-100 mb-8">${banner.subtitle}</p>
+                <a href="loans.html" class="btn-primary inline-flex items-center gap-2">
+                  ${banner.buttonText}
+                  <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      indicators.innerHTML = bannerData.map((_, index) => `
+        <button onclick="goToBanner(${index})" class="w-3 h-3 rounded-full transition-all ${index === 0 ? 'bg-white w-8' : 'bg-white/50'}"></button>
+      `).join('');
+    }
+
+    function goToBanner(index) {
+      const slides = document.querySelectorAll('.banner-slide');
+      const dots = document.querySelectorAll('#banner-indicators button');
+      
+      slides.forEach((slide, i) => {
+        slide.style.opacity = i === index ? '1' : '0';
+      });
+      
+      dots.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.add('w-8', 'bg-white');
+          dot.classList.remove('bg-white/50');
+        } else {
+          dot.classList.remove('w-8', 'bg-white');
+          dot.classList.add('bg-white/50');
+        }
+      });
+      
+      currentBannerIndex = index;
+    }
+
+    function nextBanner() {
+      const next = (currentBannerIndex + 1) % bannerData.length;
+      goToBanner(next);
+    }
+
+    function prevBanner() {
+      const prev = (currentBannerIndex - 1 + bannerData.length) % bannerData.length;
+      goToBanner(prev);
+    }
+
+    function startBannerAutoPlay() {
+      bannerTimer = setInterval(nextBanner, 5000);
+    }
+
+    function stopBannerAutoPlay() {
+      if (bannerTimer) {
+        clearInterval(bannerTimer);
+      }
+    }
+
+    function renderLoanProducts() {
+      const products = getData('loanProducts', []).slice(0, 6);
+      const container = document.getElementById('loan-products');
+      
+      const iconMap = {
+        'sprout': 'sprout',
+        'beef': 'beef',
+        'tractor': 'tractor',
+        'building-2': 'building-2',
+        'land-plot': 'land-plot',
+        'users': 'users'
+      };
+      
+      container.innerHTML = products.map(product => `
+        <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden card-hover">
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="${iconMap[product.icon] || 'credit-card'}" class="w-7 h-7 text-green-600"></i>
+              </div>
+              <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full">${product.category}</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">${product.name}</h3>
+            <p class="text-gray-500 text-sm mb-4">${product.bankName}</p>
+            <div class="grid grid-cols-3 gap-4 mb-6 py-4 border-y border-gray-100">
+              <div class="text-center">
+                <p class="text-2xl font-bold text-green-600">${product.interestRate}%</p>
+                <p class="text-xs text-gray-500">年利率</p>
+              </div>
+              <div class="text-center border-x border-gray-100">
+                <p class="text-2xl font-bold text-gray-900">${product.maxAmount}万</p>
+                <p class="text-xs text-gray-500">最高额度</p>
+              </div>
+              <div class="text-center">
+                <p class="text-2xl font-bold text-gray-900">${product.term}</p>
+                <p class="text-xs text-gray-500">贷款期限</p>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">${product.description}</p>
+            <button onclick="navigateTo('loans.html')" class="w-full btn-secondary text-sm py-2.5">
+              查看详情
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNews() {
+      const news = getData('news', []).slice(0, 3);
+      const container = document.getElementById('news-list');
+      
+      container.innerHTML = news.map(item => `
+        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 card-hover cursor-pointer">
+          <div class="aspect-video overflow-hidden">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2 py-1 bg-green-50 text-green-600 text-xs rounded">${item.category}</span>
+              <span class="text-gray-400 text-xs">${item.date}</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-green-600 transition-colors">${item.title}</h3>
+            <p class="text-gray-500 text-sm line-clamp-2">${item.summary}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAuthStatus();
+      
+      renderBanner();
+      renderLoanProducts();
+      renderNews();
+      startBannerAutoPlay();
+      lucide.createIcons();
+      
+      const bannerContainer = document.getElementById('banner-container');
+      bannerContainer.addEventListener('mouseenter', stopBannerAutoPlay);
+      bannerContainer.addEventListener('mouseleave', startBannerAutoPlay);
+    });
+  </script>
+</body>
+</html>

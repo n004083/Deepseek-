@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贷款产品 - 智能惠农信贷系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold gradient-text">惠农信贷</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link hover:text-green-600 transition-colors">首页</a>
+          <a href="loans.html" class="nav-link hover:text-green-600 transition-colors">贷款产品</a>
+          <a href="news.html" class="nav-link hover:text-green-600 transition-colors">新闻资讯</a>
+          <a href="profile.html" class="nav-link hover:text-green-600 transition-colors">个人中心</a>
+          <a href="bank.html" class="nav-link hover:text-green-600 transition-colors">银行中心</a>
+          <a href="admin.html" class="nav-link hover:text-green-600 transition-colors">管理后台</a>
+        </div>
+        <div id="auth-container">
+          <div class="hidden md:flex items-center gap-4">
+            <button class="text-gray-600 hover:text-green-600 transition-colors">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </button>
+            <button class="btn-primary text-sm py-2 px-4">立即申请</button>
+          </div>
+        </div>
+        <button class="md:hidden" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-600"></i>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-2">
+          <a href="index.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">首页</a>
+          <a href="loans.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">贷款产品</a>
+          <a href="news.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">新闻资讯</a>
+          <a href="profile.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">个人中心</a>
+          <a href="bank.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">银行中心</a>
+          <a href="admin.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">管理后台</a>
+        </div>
+        <div id="mobile-auth-links" class="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="bg-gradient-to-r from-green-600 to-emerald-600 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-bold text-white mb-2">贷款产品</h1>
+      <p class="text-green-100">精选优质涉农贷款产品，满足您的多样化资金需求</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex border-b border-gray-200 mb-8">
+      <button onclick="switchTab('products')" id="tab-products" class="tab-btn px-6 py-4 font-medium transition-colors tab-active">
+        <i data-lucide="layout-grid" class="w-4 h-4 inline mr-2"></i>贷款产品
+      </button>
+      <button onclick="switchTab('demand')" id="tab-demand" class="tab-btn px-6 py-4 font-medium text-gray-500 hover:text-gray-700 transition-colors">
+        <i data-lucide="send" class="w-4 h-4 inline mr-2"></i>发布贷款需求
+      </button>
+      <button onclick="switchTab('match')" id="tab-match" class="tab-btn px-6 py-4 font-medium text-gray-500 hover:text-gray-700 transition-colors">
+        <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i>智能匹配
+      </button>
+      <button onclick="switchTab('apply')" id="tab-apply" class="tab-btn px-6 py-4 font-medium text-gray-500 hover:text-gray-700 transition-colors">
+        <i data-lucide="file-text" class="w-4 h-4 inline mr-2"></i>贷款申请
+      </button>
+      <button onclick="switchTab('charts')" id="tab-charts" class="tab-btn px-6 py-4 font-medium text-gray-500 hover:text-gray-700 transition-colors">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 inline mr-2"></i>数据图表
+      </button>
+    </div>
+
+    <div id="panel-products" class="tab-panel">
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterCategory('all')" class="category-btn px-4 py-2 rounded-full text-sm bg-green-500 text-white">全部</button>
+          <button onclick="filterCategory('种植业')" class="category-btn px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">种植业</button>
+          <button onclick="filterCategory('养殖业')" class="category-btn px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">养殖业</button>
+          <button onclick="filterCategory('农机')" class="category-btn px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">农机购置</button>
+          <button onclick="filterCategory('其他')" class="category-btn px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">其他</button>
+        </div>
+        <div class="md:ml-auto flex gap-2">
+          <div class="relative">
+            <input type="text" id="search-input" placeholder="搜索产品..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none w-64">
+            <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          </div>
+          <select id="sort-select" class="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+            <option value="rate-asc">利率从低到高</option>
+            <option value="rate-desc">利率从高到低</option>
+            <option value="amount-desc">额度从高到低</option>
+            <option value="amount-asc">额度从低到高</option>
+          </select>
+        </div>
+      </div>
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+    </div>
+
+    <div id="panel-demand" class="tab-panel hidden">
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-sm p-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">发布贷款需求</h2>
+          <p class="text-gray-600 mb-8">填写您的贷款需求，我们将为您智能匹配最合适的贷款产品</p>
+          <form id="demand-form" class="space-y-6">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">姓名</label>
+                <input type="text" id="demand-name" class="form-input" placeholder="请输入您的姓名" required>
+              </div>
+              <div>
+                <label class="form-label">联系电话</label>
+                <input type="tel" id="demand-phone" class="form-input" placeholder="请输入手机号码" required>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">所在地区</label>
+              <input type="text" id="demand-address" class="form-input" placeholder="请输入您的所在地区" required>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">贷款金额（万元）</label>
+                <input type="number" id="demand-amount" class="form-input" placeholder="请输入贷款金额" min="1" required>
+              </div>
+              <div>
+                <label class="form-label">贷款期限（月）</label>
+                <input type="number" id="demand-term" class="form-input" placeholder="请输入贷款期限" min="1" required>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">贷款用途</label>
+              <select id="demand-category" class="form-input" required>
+                <option value="">请选择贷款用途</option>
+                <option value="种植业">种植业</option>
+                <option value="养殖业">养殖业</option>
+                <option value="农机">农机购置</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">详细说明</label>
+              <textarea id="demand-purpose" rows="4" class="form-input" placeholder="请详细描述您的贷款用途和情况" required></textarea>
+            </div>
+            <button type="submit" class="w-full btn-primary">
+              <i data-lucide="send" class="w-5 h-5 inline mr-2"></i>发布需求
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-match" class="tab-panel hidden">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold">智能贷款匹配</h2>
+              <p class="text-green-100">基于您的条件，智能匹配最适合的贷款产品</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm p-8 mb-8">
+          <h3 class="text-lg font-semibold text-gray-900 mb-6">输入您的条件</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label class="form-label">贷款金额（万元）</label>
+              <input type="number" id="match-amount" class="form-input" value="50" min="1">
+            </div>
+            <div>
+              <label class="form-label">贷款期限（月）</label>
+              <input type="number" id="match-term" class="form-input" value="36" min="1">
+            </div>
+            <div>
+              <label class="form-label">贷款用途</label>
+              <select id="match-category" class="form-input">
+                <option value="all">全部类型</option>
+                <option value="种植业">种植业</option>
+                <option value="养殖业">养殖业</option>
+                <option value="农机">农机购置</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="runSmartMatch()" class="btn-primary w-full md:w-auto px-12">
+            <i data-lucide="search" class="w-5 h-5 inline mr-2"></i>开始智能匹配
+          </button>
+        </div>
+        <div id="match-results" class="space-y-4">
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-apply" class="tab-panel hidden">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-sm p-8">
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">贷款申请</h2>
+            <p class="text-gray-600">请填写完整的贷款申请信息</p>
+          </div>
+          <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center">
+              <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-medium">1</div>
+              <span class="ml-2 font-medium text-gray-900">基本信息</span>
+            </div>
+            <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+            <div class="flex items-center">
+              <div class="w-8 h-8 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center text-sm font-medium">2</div>
+              <span class="ml-2 text-gray-500">贷款信息</span>
+            </div>
+            <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+            <div class="flex items-center">
+              <div class="w-8 h-8 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center text-sm font-medium">3</div>
+              <span class="ml-2 text-gray-500">确认提交</span>
+            </div>
+          </div>
+          <form id="apply-form" class="space-y-6">
+            <div id="step1" class="apply-step">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="form-label">选择产品</label>
+                  <select id="apply-product" class="form-input" required>
+                    <option value="">请选择贷款产品</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">申请人姓名</label>
+                  <input type="text" id="apply-name" class="form-input" placeholder="请输入真实姓名" required>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="form-label">身份证号</label>
+                  <input type="text" id="apply-idcard" class="form-input" placeholder="请输入身份证号码" required>
+                </div>
+                <div>
+                  <label class="form-label">联系电话</label>
+                  <input type="tel" id="apply-phone" class="form-input" placeholder="请输入手机号码" required>
+                </div>
+              </div>
+              <div>
+                <label class="form-label">详细地址</label>
+                <input type="text" id="apply-address" class="form-input" placeholder="请输入详细地址" required>
+              </div>
+              <button type="button" onclick="nextStep(2)" class="btn-primary w-full md:w-auto px-12 float-right">
+                下一步
+                <i data-lucide="arrow-right" class="w-5 h-5 inline ml-2"></i>
+              </button>
+            </div>
+            <div id="step2" class="apply-step hidden">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="form-label">贷款金额（万元）</label>
+                  <input type="number" id="apply-amount" class="form-input" placeholder="请输入贷款金额" min="1" required>
+                </div>
+                <div>
+                  <label class="form-label">贷款期限（月）</label>
+                  <input type="number" id="apply-term" class="form-input" placeholder="请输入贷款期限" min="1" required>
+                </div>
+              </div>
+              <div>
+                <label class="form-label">贷款用途说明</label>
+                <textarea id="apply-purpose" rows="4" class="form-input" placeholder="请详细说明贷款用途" required></textarea>
+              </div>
+              <div class="flex justify-between">
+                <button type="button" onclick="prevStep(1)" class="btn-secondary px-8">
+                  <i data-lucide="arrow-left" class="w-5 h-5 inline mr-2"></i>上一步
+                </button>
+                <button type="button" onclick="nextStep(3)" class="btn-primary px-8">
+                  下一步
+                  <i data-lucide="arrow-right" class="w-5 h-5 inline ml-2"></i>
+                </button>
+              </div>
+            </div>
+            <div id="step3" class="apply-step hidden">
+              <div class="bg-green-50 border border-green-200 rounded-xl p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-4">申请信息确认</h4>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div><span class="text-gray-500">贷款产品：</span><span id="confirm-product" class="text-gray-900 font-medium"></span></div>
+                  <div><span class="text-gray-500">申请人：</span><span id="confirm-name" class="text-gray-900 font-medium"></span></div>
+                  <div><span class="text-gray-500">贷款金额：</span><span id="confirm-amount" class="text-gray-900 font-medium"></span></div>
+                  <div><span class="text-gray-500">贷款期限：</span><span id="confirm-term" class="text-gray-900 font-medium"></span></div>
+                  <div><span class="text-gray-500">联系电话：</span><span id="confirm-phone" class="text-gray-900 font-medium"></span></div>
+                  <div><span class="text-gray-500">贷款用途：</span><span id="confirm-purpose" class="text-gray-900 font-medium"></span></div>
+                </div>
+              </div>
+              <div class="flex items-start gap-2 mb-6">
+                <input type="checkbox" id="agree-terms" class="mt-1" required>
+                <label for="agree-terms" class="text-sm text-gray-600">
+                  我已阅读并同意<a href="#" class="text-green-600 hover:underline">《贷款服务协议》</a>和<a href="#" class="text-green-600 hover:underline">《隐私政策》</a>
+                </label>
+              </div>
+              <div class="flex justify-between">
+                <button type="button" onclick="prevStep(2)" class="btn-secondary px-8">
+                  <i data-lucide="arrow-left" class="w-5 h-5 inline mr-2"></i>上一步
+                </button>
+                <button type="submit" class="btn-primary px-8">
+                  <i data-lucide="check-circle" class="w-5 h-5 inline mr-2"></i>提交申请
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-charts" class="tab-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+              <i data-lucide="file-text" class="w-6 h-6 text-green-600"></i>
+            </div>
+            <span class="text-green-600 text-sm font-medium">+12.5%</span>
+          </div>
+          <p class="text-2xl font-bold text-gray-900">1,256</p>
+          <p class="text-gray-500 text-sm">本月申请数</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+              <i data-lucide="check-circle" class="w-6 h-6 text-orange-600"></i>
+            </div>
+            <span class="text-green-600 text-sm font-medium">+8.3%</span>
+          </div>
+          <p class="text-2xl font-bold text-gray-900">987</p>
+          <p class="text-gray-500 text-sm">审批通过</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+              <i data-lucide="banknote" class="w-6 h-6 text-blue-600"></i>
+            </div>
+            <span class="text-green-600 text-sm font-medium">+15.2%</span>
+          </div>
+          <p class="text-2xl font-bold text-gray-900">¥8.5亿</p>
+          <p class="text-gray-500 text-sm">放款金额</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+              <i data-lucide="users" class="w-6 h-6 text-purple-600"></i>
+            </div>
+            <span class="text-green-600 text-sm font-medium">+5.8%</span>
+          </div>
+          <p class="text-2xl font-bold text-gray-900">3,680</p>
+          <p class="text-gray-500 text-sm">活跃用户</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">贷款趋势</h3>
+          <div class="h-80">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">贷款类型分布</h3>
+          <div class="h-80">
+            <canvas id="category-chart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">各银行贷款情况</h3>
+        <div class="h-80">
+          <canvas id="bank-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-gray-300 py-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>© 2024 智能惠农信贷系统 版权所有 | 京ICP备XXXXXXXX号</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    let currentCategory = 'all';
+    let currentStep = 1;
+
+    const iconMap = {
+      'sprout': 'sprout',
+      'beef': 'beef',
+      'tractor': 'tractor',
+      'building-2': 'building-2',
+      'land-plot': 'land-plot',
+      'users': 'users'
+    };
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('text-gray-500');
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      
+      document.getElementById('tab-' + tabName).classList.add('tab-active');
+      document.getElementById('tab-' + tabName).classList.remove('text-gray-500');
+      document.getElementById('panel-' + tabName).classList.remove('hidden');
+      
+      if (tabName === 'charts') {
+        setTimeout(() => {
+          initLoanTrendChart('trend-chart');
+          initCategoryPieChart('category-chart');
+          initBankBarChart('bank-chart');
+        }, 100);
+      }
+    }
+
+    function renderProducts(products) {
+      const container = document.getElementById('products-grid');
+      container.innerHTML = products.map(product => `
+        <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden card-hover">
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="${iconMap[product.icon] || 'credit-card'}" class="w-7 h-7 text-green-600"></i>
+              </div>
+              <span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full">${product.category}</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">${product.name}</h3>
+            <p class="text-gray-500 text-sm mb-4">${product.bankName}</p>
+            <div class="grid grid-cols-3 gap-4 mb-6 py-4 border-y border-gray-100">
+              <div class="text-center">
+                <p class="text-2xl font-bold text-green-600">${product.interestRate}%</p>
+                <p class="text-xs text-gray-500">年利率</p>
+              </div>
+              <div class="text-center border-x border-gray-100">
+                <p class="text-2xl font-bold text-gray-900">${product.maxAmount}万</p>
+                <p class="text-xs text-gray-500">最高额度</p>
+              </div>
+              <div class="text-center">
+                <p class="text-2xl font-bold text-gray-900">${product.term}</p>
+                <p class="text-xs text-gray-500">贷款期限</p>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">${product.description}</p>
+            <div class="flex gap-2">
+              <button onclick="applyForProduct('${product.id}')" class="flex-1 btn-primary text-sm py-2.5">立即申请</button>
+              <button class="btn-secondary text-sm py-2.5 px-4">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterCategory(category) {
+      currentCategory = category;
+      
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-green-500', 'text-white');
+        btn.classList.add('bg-gray-100', 'text-gray-600');
+      });
+      event.target.classList.remove('bg-gray-100', 'text-gray-600');
+      event.target.classList.add('bg-green-500', 'text-white');
+      
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let products = getData('loanProducts', []);
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const sortBy = document.getElementById('sort-select').value;
+      
+      if (currentCategory !== 'all') {
+        products = products.filter(p => p.category === currentCategory);
+      }
+      
+      if (searchTerm) {
+        products = products.filter(p => 
+          p.name.toLowerCase().includes(searchTerm) || 
+          p.bankName.toLowerCase().includes(searchTerm) ||
+          p.description.toLowerCase().includes(searchTerm)
+        );
+      }
+      
+      switch(sortBy) {
+        case 'rate-asc':
+          products.sort((a, b) => a.interestRate - b.interestRate);
+          break;
+        case 'rate-desc':
+          products.sort((a, b) => b.interestRate - a.interestRate);
+          break;
+        case 'amount-desc':
+          products.sort((a, b) => b.maxAmount - a.maxAmount);
+          break;
+        case 'amount-asc':
+          products.sort((a, b) => a.maxAmount - b.maxAmount);
+          break;
+      }
+      
+      renderProducts(products);
+    }
+
+    function applyForProduct(productId) {
+      switchTab('apply');
+      document.getElementById('apply-product').value = productId;
+      currentStep = 1;
+      updateStepUI();
+    }
+
+    function runSmartMatch() {
+      const amount = parseFloat(document.getElementById('match-amount').value) || 50;
+      const term = parseInt(document.getElementById('match-term').value) || 36;
+      const category = document.getElementById('match-category').value;
+      
+      let products = getData('loanProducts', []);
+      
+      if (category !== 'all') {
+        products = products.filter(p => p.category === category);
+      }
+      
+      products = products.map(p => {
+        let score = 100;
+        if (amount > p.maxAmount) score -= (amount - p.maxAmount) * 2;
+        score -= Math.abs(p.interestRate - 4.5) * 5;
+        return { ...p, matchScore: Math.max(0, Math.round(score)) };
+      });
+      
+      products.sort((a, b) => b.matchScore - a.matchScore);
+      
+      const container = document.getElementById('match-results');
+      container.innerHTML = products.slice(0, 5).map((product, index) => `
+        <div class="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-gradient-to-br ${index === 0 ? 'from-yellow-400 to-orange-500' : index === 1 ? 'from-gray-300 to-gray-400' : index === 2 ? 'from-amber-600 to-amber-700' : 'from-green-100 to-emerald-100'} rounded-full flex items-center justify-center font-bold ${index < 3 ? 'text-white' : 'text-green-600'}">
+              ${index + 1}
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <h4 class="font-semibold text-gray-900">${product.name}</h4>
+                <span class="px-2 py-0.5 bg-green-50 text-green-600 text-xs rounded">${product.category}</span>
+              </div>
+              <p class="text-sm text-gray-500">${product.bankName} · 利率${product.interestRate}% · 最高${product.maxAmount}万</p>
+            </div>
+            <div class="text-right">
+              <p class="text-2xl font-bold ${product.matchScore >= 80 ? 'text-green-600' : product.matchScore >= 60 ? 'text-yellow-600' : 'text-gray-500'}">${product.matchScore}%</p>
+              <p class="text-xs text-gray-500">匹配度</p>
+            </div>
+            <button onclick="applyForProduct('${product.id}')" class="btn-primary text-sm py-2 px-6">
+              申请
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    function nextStep(step) {
+      if (step === 2) {
+        if (!document.getElementById('apply-product').value || 
+            !document.getElementById('apply-name').value ||
+            !document.getElementById('apply-idcard').value ||
+            !document.getElementById('apply-phone').value ||
+            !document.getElementById('apply-address').value) {
+          showToast('请填写完整的基本信息', 'error');
+          return;
+        }
+      }
+      if (step === 3) {
+        if (!document.getElementById('apply-amount').value || 
+            !document.getElementById('apply-term').value ||
+            !document.getElementById('apply-purpose').value) {
+          showToast('请填写完整的贷款信息', 'error');
+          return;
+        }
+        updateConfirmInfo();
+      }
+      currentStep = step;
+      updateStepUI();
+    }
+
+    function prevStep(step) {
+      currentStep = step;
+      updateStepUI();
+    }
+
+    function updateConfirmInfo() {
+      const productSelect = document.getElementById('apply-product');
+      const productName = productSelect.options[productSelect.selectedIndex].text;
+      document.getElementById('confirm-product').textContent = productName;
+      document.getElementById('confirm-name').textContent = document.getElementById('apply-name').value;
+      document.getElementById('confirm-amount').textContent = document.getElementById('apply-amount').value + '万元';
+      document.getElementById('confirm-term').textContent = document.getElementById('apply-term').value + '个月';
+      document.getElementById('confirm-phone').textContent = document.getElementById('apply-phone').value;
+      document.getElementById('confirm-purpose').textContent = document.getElementById('apply-purpose').value;
+    }
+
+    function updateStepUI() {
+      for (let i = 1; i <= 3; i++) {
+        const stepEl = document.getElementById('step' + i);
+        if (stepEl) {
+          stepEl.classList.toggle('hidden', i !== currentStep);
+        }
+      }
+    }
+
+    function initProductSelect() {
+      const products = getData('loanProducts', []);
+      const select = document.getElementById('apply-product');
+      products.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = p.name;
+        select.appendChild(option);
+      });
+    }
+
+    document.getElementById('demand-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const demand = {
+        id: generateId(),
+        name: document.getElementById('demand-name').value,
+        phone: document.getElementById('demand-phone').value,
+        address: document.getElementById('demand-address').value,
+        amount: parseFloat(document.getElementById('demand-amount').value),
+        term: parseInt(document.getElementById('demand-term').value),
+        purpose: document.getElementById('demand-purpose').value,
+        category: document.getElementById('demand-category').value,
+        createDate: formatDate(new Date()),
+        status: 'pending'
+      };
+      
+      const demands = getData('loanDemands', []);
+      demands.unshift(demand);
+      setData('loanDemands', demands);
+      
+      showToast('需求发布成功！我们将尽快为您匹配产品');
+      this.reset();
+    });
+
+    document.getElementById('apply-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!document.getElementById('agree-terms').checked) {
+        showToast('请先同意服务协议', 'error');
+        return;
+      }
+      
+      const productSelect = document.getElementById('apply-product');
+      const productName = productSelect.options[productSelect.selectedIndex].text;
+      
+      const application = {
+        id: generateId(),
+        productId: document.getElementById('apply-product').value,
+        productName: productName,
+        applicantName: document.getElementById('apply-name').value,
+        idCard: document.getElementById('apply-idcard').value,
+        phone: document.getElementById('apply-phone').value,
+        address: document.getElementById('apply-address').value,
+        amount: parseFloat(document.getElementById('apply-amount').value),
+        term: parseInt(document.getElementById('apply-term').value),
+        purpose: document.getElementById('apply-purpose').value,
+        status: 'pending',
+        submitDate: formatDate(new Date()),
+        approveDate: null
+      };
+      
+      const applications = getData('loanApplications', []);
+      applications.unshift(application);
+      setData('loanApplications', applications);
+      
+      showToast('贷款申请提交成功！请等待审批');
+      
+      setTimeout(() => {
+        switchTab('products');
+        this.reset();
+        currentStep = 1;
+        updateStepUI();
+      }, 1500);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts(getData('loanProducts', []));
+      initProductSelect();
+      runSmartMatch();
+      
+      document.getElementById('search-input').addEventListener('input', applyFilters);
+      document.getElementById('sort-select').addEventListener('change', applyFilters);
+      
+      lucide.createIcons();
+      renderAuthStatus();
+    });
+  </script>
+</body>
+</html>

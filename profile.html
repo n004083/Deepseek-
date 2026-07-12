@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 智能惠农信贷系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold gradient-text">惠农信贷</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link hover:text-green-600 transition-colors">首页</a>
+          <a href="loans.html" class="nav-link hover:text-green-600 transition-colors">贷款产品</a>
+          <a href="news.html" class="nav-link hover:text-green-600 transition-colors">新闻资讯</a>
+          <a href="profile.html" class="nav-link hover:text-green-600 transition-colors">个人中心</a>
+          <a href="bank.html" class="nav-link hover:text-green-600 transition-colors">银行中心</a>
+          <a href="admin.html" class="nav-link hover:text-green-600 transition-colors">管理后台</a>
+        </div>
+        <div id="auth-container">
+          <div class="hidden md:flex items-center gap-4">
+            <button class="text-gray-600 hover:text-green-600 transition-colors">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </button>
+            <button class="btn-primary text-sm py-2 px-4">立即申请</button>
+          </div>
+        </div>
+        <button class="md:hidden" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-600"></i>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-2">
+          <a href="index.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">首页</a>
+          <a href="loans.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">贷款产品</a>
+          <a href="news.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">新闻资讯</a>
+          <a href="profile.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">个人中心</a>
+          <a href="bank.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">银行中心</a>
+          <a href="admin.html" class="px-3 py-2 text-gray-600 hover:bg-green-50 hover:text-green-600 rounded-lg">管理后台</a>
+        </div>
+        <div id="mobile-auth-links" class="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <div class="w-full lg:w-64 flex-shrink-0">
+        <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+          <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <span class="text-3xl font-bold text-white">张</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 text-lg" id="user-name">张大山</h3>
+            <p class="text-gray-500 text-sm mb-4">普通农户</p>
+            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg p-3 text-white">
+              <p class="text-xs text-yellow-100 mb-1">信用积分</p>
+              <p class="text-2xl font-bold" id="user-credit">85</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-4">
+          <nav class="space-y-1">
+            <button onclick="switchProfileTab('info')" id="sidenav-info" class="sidebar-link w-full text-left active">
+              <i data-lucide="user" class="w-5 h-5"></i>
+              个人信息
+            </button>
+            <button onclick="switchProfileTab('applications')" id="sidenav-applications" class="sidebar-link w-full text-left">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+              贷款申请管理
+            </button>
+            <button onclick="switchProfileTab('demands')" id="sidenav-demands" class="sidebar-link w-full text-left">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              我的贷款需求
+            </button>
+            <button onclick="switchProfileTab('favorites')" id="sidenav-favorites" class="sidebar-link w-full text-left">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+              我的收藏
+            </button>
+            <button onclick="switchProfileTab('security')" id="sidenav-security" class="sidebar-link w-full text-left">
+              <i data-lucide="shield" class="w-5 h-5"></i>
+              账号安全
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="flex-1">
+        <div id="profile-info" class="profile-panel">
+          <div class="bg-white rounded-2xl shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">个人信息</h2>
+            <form id="profile-form" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="form-label">姓名</label>
+                  <input type="text" id="profile-name" class="form-input" value="张大山">
+                </div>
+                <div>
+                  <label class="form-label">性别</label>
+                  <select class="form-input">
+                    <option>男</option>
+                    <option>女</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">身份证号</label>
+                  <input type="text" class="form-input" value="3707**********1234" readonly>
+                </div>
+                <div>
+                  <label class="form-label">手机号码</label>
+                  <input type="tel" id="profile-phone" class="form-input" value="13812345678">
+                </div>
+                <div>
+                  <label class="form-label">电子邮箱</label>
+                  <input type="email" class="form-input" placeholder="请输入邮箱">
+                </div>
+                <div>
+                  <label class="form-label">出生日期</label>
+                  <input type="date" class="form-input" value="1985-06-15">
+                </div>
+              </div>
+              <div>
+                <label class="form-label">详细地址</label>
+                <input type="text" id="profile-address" class="form-input" value="山东省潍坊市寿光市稻田镇">
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="form-label">从事行业</label>
+                  <select class="form-input">
+                    <option>种植业</option>
+                    <option>养殖业</option>
+                    <option>农机服务</option>
+                    <option>农产品加工</option>
+                    <option>其他</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">经营年限</label>
+                  <select class="form-input">
+                    <option>1年以下</option>
+                    <option>1-3年</option>
+                    <option selected>3-5年</option>
+                    <option>5-10年</option>
+                    <option>10年以上</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <button type="submit" class="btn-primary">保存修改</button>
+                <button type="reset" class="btn-secondary">重置</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="profile-applications" class="profile-panel hidden">
+          <div class="bg-white rounded-2xl shadow-sm p-8">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-2xl font-bold text-gray-900">贷款申请管理</h2>
+              <div class="flex gap-2">
+                <select id="application-filter" class="form-input text-sm py-2">
+                  <option value="all">全部状态</option>
+                  <option value="pending">待审批</option>
+                  <option value="approved">已通过</option>
+                  <option value="rejected">已拒绝</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full table-row-hover">
+                <thead>
+                  <tr class="border-b border-gray-200">
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">申请编号</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">贷款产品</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">申请金额</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">期限</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">申请时间</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">状态</th>
+                    <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="applications-tbody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="profile-demands" class="profile-panel hidden">
+          <div class="bg-white rounded-2xl shadow-sm p-8">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-2xl font-bold text-gray-900">我的贷款需求</h2>
+              <a href="loans.html" onclick="switchTab('demand')" class="btn-primary text-sm py-2 px-4">
+                <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i>发布需求
+              </a>
+            </div>
+            <div id="demands-list" class="space-y-4">
+            </div>
+          </div>
+        </div>
+
+        <div id="profile-favorites" class="profile-panel hidden">
+          <div class="bg-white rounded-2xl shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">我的收藏</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="border border-gray-200 rounded-xl p-5 hover:border-green-300 hover:bg-green-50/50 transition-all">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <h4 class="font-semibold text-gray-900">惠农种植贷</h4>
+                    <p class="text-sm text-gray-500">中国农业银行</p>
+                  </div>
+                  <button class="text-red-500 hover:text-red-600">
+                    <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                  </button>
+                </div>
+                <div class="flex gap-4 text-sm">
+                  <span class="text-green-600 font-medium">利率 4.35%</span>
+                  <span class="text-gray-500">最高50万</span>
+                </div>
+              </div>
+              <div class="border border-gray-200 rounded-xl p-5 hover:border-green-300 hover:bg-green-50/50 transition-all">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <h4 class="font-semibold text-gray-900">农机购置贷</h4>
+                    <p class="text-sm text-gray-500">中国邮政储蓄银行</p>
+                  </div>
+                  <button class="text-red-500 hover:text-red-600">
+                    <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                  </button>
+                </div>
+                <div class="flex gap-4 text-sm">
+                  <span class="text-green-600 font-medium">利率 4.25%</span>
+                  <span class="text-gray-500">最高100万</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="profile-security" class="profile-panel hidden">
+          <div class="bg-white rounded-2xl shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">账号安全</h2>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <i data-lucide="lock" class="w-5 h-5 text-blue-600"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium text-gray-900">登录密码</p>
+                    <p class="text-sm text-gray-500">定期修改密码可以提高账号安全性</p>
+                  </div>
+                </div>
+                <button class="text-green-600 hover:text-green-700 font-medium">修改</button>
+              </div>
+              <div class="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-green-600"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium text-gray-900">手机绑定</p>
+                    <p class="text-sm text-gray-500">已绑定手机：138****5678</p>
+                  </div>
+                </div>
+                <button class="text-green-600 hover:text-green-700 font-medium">更换</button>
+              </div>
+              <div class="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <i data-lucide="id-card" class="w-5 h-5 text-purple-600"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium text-gray-900">实名认证</p>
+                    <p class="text-sm text-green-600">已认证</p>
+                  </div>
+                </div>
+                <button class="text-gray-400 font-medium cursor-not-allowed">已完成</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-gray-300 py-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>© 2024 智能惠农信贷系统 版权所有 | 京ICP备XXXXXXXX号</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function switchProfileTab(tabName) {
+      document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      document.querySelectorAll('.profile-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      
+      document.getElementById('sidenav-' + tabName).classList.add('active');
+      document.getElementById('profile-' + tabName).classList.remove('hidden');
+    }
+
+    function renderApplications(filter = 'all') {
+      let applications = getData('loanApplications', []);
+      
+      if (filter !== 'all') {
+        applications = applications.filter(a => a.status === filter);
+      }
+      
+      const tbody = document.getElementById('applications-tbody');
+      tbody.innerHTML = applications.map(app => `
+        <tr class="border-b border-gray-100">
+          <td class="py-4 px-4 text-sm text-gray-900 font-mono">${app.id}</td>
+          <td class="py-4 px-4 text-sm text-gray-900">${app.productName}</td>
+          <td class="py-4 px-4 text-sm text-gray-900 font-medium">${app.amount}万元</td>
+          <td class="py-4 px-4 text-sm text-gray-600">${app.term}个月</td>
+          <td class="py-4 px-4 text-sm text-gray-500">${app.submitDate}</td>
+          <td class="py-4 px-4">
+            <span class="px-3 py-1 text-xs rounded-full ${getStatusClass(app.status)}">${getStatusText(app.status)}</span>
+          </td>
+          <td class="py-4 px-4">
+            <button class="text-green-600 hover:text-green-700 text-sm font-medium">查看详情</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDemands() {
+      const demands = getData('loanDemands', []);
+      const container = document.getElementById('demands-list');
+      
+      if (demands.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <i data-lucide="send" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+            <p class="text-gray-500 mb-4">暂无贷款需求</p>
+            <a href="loans.html" class="text-green-600 hover:text-green-700 font-medium">去发布需求 →</a>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+      
+      container.innerHTML = demands.map(demand => `
+        <div class="border border-gray-200 rounded-xl p-5 hover:border-green-300 transition-colors">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 bg-green-50 text-green-600 text-xs rounded">${demand.category}</span>
+                <span class="px-2 py-0.5 ${getStatusClass(demand.status)} text-xs rounded-full">${getStatusText(demand.status)}</span>
+              </div>
+              <p class="text-gray-600 text-sm">${demand.purpose}</p>
+            </div>
+            <span class="text-gray-400 text-sm">${demand.createDate}</span>
+          </div>
+          <div class="flex gap-6 text-sm">
+            <div>
+              <span class="text-gray-500">金额：</span>
+              <span class="font-medium text-gray-900">${demand.amount}万元</span>
+            </div>
+            <div>
+              <span class="text-gray-500">期限：</span>
+              <span class="font-medium text-gray-900">${demand.term}个月</span>
+            </div>
+            <div>
+              <span class="text-gray-500">联系人：</span>
+              <span class="font-medium text-gray-900">${demand.name}</span>
+            </div>
+            <div>
+              <span class="text-gray-500">电话：</span>
+              <span class="font-medium text-gray-900">${demand.phone}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    document.getElementById('profile-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const currentUser = getData('currentUser', {});
+      currentUser.name = document.getElementById('profile-name').value;
+      currentUser.phone = document.getElementById('profile-phone').value;
+      currentUser.address = document.getElementById('profile-address').value;
+      setData('currentUser', currentUser);
+      
+      document.getElementById('user-name').textContent = currentUser.name;
+      showToast('个人信息保存成功');
+    });
+
+    document.getElementById('application-filter').addEventListener('change', function(e) {
+      renderApplications(e.target.value);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      requireAuth();
+      
+      const currentUser = getData('currentUser', {});
+      if (currentUser.name) {
+        document.getElementById('user-name').textContent = currentUser.name;
+        document.getElementById('profile-name').value = currentUser.name;
+        document.getElementById('user-credit').textContent = currentUser.creditScore || 85;
+      }
+      
+      renderApplications();
+      renderDemands();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
